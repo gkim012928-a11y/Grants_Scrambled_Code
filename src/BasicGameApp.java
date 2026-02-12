@@ -68,10 +68,10 @@ public class BasicGameApp implements Runnable {
         Wesley = new Wesley("Wesley.png", 300, 300,50);
         WesleyImage = Toolkit.getDefaultToolkit().getImage("Wesley.png");
 
-        TruckImage = Toolkit.getDefaultToolkit().getImage("Truck.png");
         TruckShower = new Truck[6];
         for(int x = 0;x<TruckShower.length;x++){
             TruckShower[x] = new Truck("Truck"+1,(int) (Math.random()*WIDTH),(int) (Math.random()*HEIGHT), 50);
+            TruckImage = Toolkit.getDefaultToolkit().getImage("Truck.png");
         }
 
         Sam = new Sam("Sam",163,428, 50);
@@ -90,9 +90,6 @@ public class BasicGameApp implements Runnable {
         //for the moment we will loop things forever.
         while (true) {
             moveThings();  //move all the game objects
-            //if (Chenbo.isAlive == false){
-
-           // }
             render();  // paint the graphics
             pause(30); // sleep for 10 ms
         }
@@ -102,13 +99,12 @@ public class BasicGameApp implements Runnable {
         Wesley.bounce();
         Truck.wrap();
         Sam.bounce();
+        for(int x = 0;x<TruckShower.length;x++){
+            TruckShower[x].bounce();
+        }
         WesleyTruckCrash();
         SamTruckCrash();
         WesleySamCrash();
-
-        for(int x = 0;x<TruckShower.length;x++){
-            TruckShower[x].move();
-        }
     }
 
     public void WesleyTruckCrash(){
@@ -163,7 +159,6 @@ public class BasicGameApp implements Runnable {
         //draw the image
         g.drawImage(Chenbo, 0, 0, WIDTH, HEIGHT, null);
         g.drawImage(WesleyImage, Wesley.xpos, Wesley.ypos, Wesley.width, Wesley.height, null);
-        g.drawImage(TruckImage, Truck.xpos, Truck.ypos, Truck.width, Truck.height, null);
         g.drawImage(SamImage, Sam.xpos, Sam.ypos, Sam.width, Sam.height, null);
 
         for (int x = 0; x < TruckShower.length; x++) {

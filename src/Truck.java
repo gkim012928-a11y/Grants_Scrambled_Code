@@ -28,8 +28,8 @@ public class Truck {
         ypos = pYpos;
         dx = (int) ((Math.random()+11)-5);
         dy = (int) ((Math.random()+11)-5);;
-        width = 200;
-        height = 118;
+        width = 75;
+        height = 50;
         isAlive = true;
         rect = new Rectangle(xpos, ypos, width, height);
         successRate = psuccess;
